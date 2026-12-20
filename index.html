@@ -2,82 +2,79 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f3f1eb">
-<title>PKS JITU — Archive Of Memories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f2ec">
+<meta name="description" content="Arsip foto dan video kegiatan Patroli Keamanan Sekolah SMK YP 17 Pare.">
+<title>PKS JITU — Archive of Memories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header>
-    <div class="brand">
-        <div class="brand-logos">
-            <img id="logo-pks" alt="Logo PKS" hidden>
-            <img id="logo-jitu" alt="Logo JITU" hidden>
-        </div>
-        <div>
-            <div class="brand-name">PKS JITU</div>
-            <div class="brand-subtitle">PATROLI KEAMANAN SEKOLAH</div>
-        </div>
-    </div>
-    <div class="header-label">SMK YP 17 PARE</div>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="PKS JITU home" style="text-decoration:none">
+    <div class="brand-logos"><img id="logo-pks" alt="Logo PKS" hidden><img id="logo-jitu" alt="Logo JITU" hidden></div>
+    <div class="brand-copy"><span class="brand-name">PKS JITU</span><span class="brand-subtitle">PATROLI KEAMANAN SEKOLAH</span></div>
+  </a>
+  <div class="header-meta"><span class="header-mark"></span> SMK YP 17 PARE</div>
 </header>
-
 <main>
-    <section class="hero">
-        <div class="eyebrow">Archive Of Memories</div>
-        <h1>Every Frame,<br><span>a Story.</span></h1>
-        <p class="hero-description">Every Moment Holds a Beautiful Memory, and Every Memory Tells a Story</p>
-        <div class="stats">
-            <div class="stat"><strong id="total-count">0</strong><span>Total Media</span></div>
-            <div class="stat"><strong id="photo-count">0</strong><span>Photographs</span></div>
-            <div class="stat"><strong id="video-count">0</strong><span>Videos</span></div>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Dokumentasi &amp; cerita</div>
+      <h1>Every frame,<br><span>one story.</span></h1>
+      <p class="hero-description">Ruang untuk menyimpan momen, kegiatan, dan cerita keluarga besar PKS JITU SMK YP 17 Pare.</p>
+    </div>
+    <aside class="hero-side" aria-label="Ringkasan koleksi">
+      <div class="hero-side-label">Koleksi dokumentasi</div>
+      <div class="stats">
+        <div class="stat"><strong id="total-count">0</strong><span>Total media</span></div>
+        <div class="stat"><strong id="photo-count">0</strong><span>Foto</span></div>
+        <div class="stat"><strong id="video-count">0</strong><span>Video</span></div>
+      </div>
+    </aside>
+  </section>
+  <section class="collection" aria-labelledby="collection-title">
+    <div class="collection-heading">
+      <div><p class="section-kicker">Jelajahi arsip</p><h2 id="collection-title">The collection.</h2></div>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="filters" role="group" aria-label="Filter media">
+          <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">Semua</button>
+          <button class="filter-btn" data-filter="photo" type="button" aria-pressed="false">Foto</button>
+          <button class="filter-btn" data-filter="video" type="button" aria-pressed="false">Video</button>
         </div>
-    </section>
-
-    <section>
-        <div class="toolbar">
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all" type="button">All</button>
-                <button class="filter-btn" data-filter="photo" type="button">Photos</button>
-                <button class="filter-btn" data-filter="video" type="button">Videos</button>
-            </div>
-            <div class="toolbar-label" id="update-status" aria-live="polite">AUTOMATICALLY UPDATED</div>
-        </div>
-        <div class="gallery" id="gallery" aria-live="polite">
-            <div class="empty-state">Loading collection...</div>
-        </div>
-    </section>
+      </div>
+      <label class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="media-search" type="search" placeholder="Cari nama file..." autocomplete="off" aria-label="Cari media berdasarkan nama file">
+      </label>
+    </div>
+    <div class="collection-meta"><span id="result-count">Memuat arsip...</span><span id="update-status" aria-live="polite">MENYIAPKAN ARSIP</span></div>
+    <div class="gallery" id="gallery" aria-live="polite"><div class="empty-state">Sedang memuat koleksi...</div></div>
+  </section>
 </main>
-
-<footer class="credits-footer">
-    <div class="footer-note">
-        <span class="footer-kicker">THE PEOPLE BEHIND THE MOMENTS</span>
-        <span class="footer-title">Made of memories, kept together.</span>
-    </div>
-    <div class="credits">
-        <a class="credit-link" href="https://www.instagram.com/nanyuchenhao?avpt=dmFxMWFhMzd5Nnhl" target="_blank" rel="noopener noreferrer" aria-label="Instagram Developer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="1"/></svg>
-            <span><small>Website design</small><strong>Developer</strong></span>
-        </a>
-        <a class="credit-link" href="https://www.instagram.com/muhamadbayufederico?fqnt=MWg1a3hscGwwc3RwZA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ketua PKS">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="1"/></svg>
-            <span><small>Ketua</small><strong>PKS</strong></span>
-        </a>
-        <a class="credit-link" href="https://www.instagram.com/pks.smkyp17?dmpr=eDNua2UyMnB0bmEy" target="_blank" rel="noopener noreferrer" aria-label="Instagram Official PKS SMK YP 17">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="1"/></svg>
-            <span><small>Official account</small><strong>PKS SMK YP 17</strong></span>
-        </a>
-    </div>
+<footer class="site-footer">
+  <div class="footer-note"><span class="footer-kicker">THE PEOPLE BEHIND THE MOMENTS</span><span class="footer-title">Made of memories, kept together.</span></div>
+  <div class="credits">
+    <a class="credit-link" href="https://www.instagram.com/nanyuchenhao?avpt=dmFxMWFhMzd5Nnhl" target="_blank" rel="noopener noreferrer" aria-label="Instagram Developer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="1"/></svg><span><small>Website design</small><strong>Developer</strong></span>
+    </a>
+    <a class="credit-link" href="https://www.instagram.com/muhamadbayufederico?fqnt=MWg1a3hscGwwc3RwZA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ketua PKS">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="1"/></svg><span><small>Ketua</small><strong>PKS</strong></span>
+    </a>
+    <a class="credit-link" href="https://www.instagram.com/pks.smkyp17?dmpr=eDNua2UyMnB0bmEy" target="_blank" rel="noopener noreferrer" aria-label="Instagram Official PKS SMK YP 17">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="1"/></svg><span><small>Official account</small><strong>PKS SMK YP 17</strong></span>
+    </a>
+  </div>
 </footer>
-
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Media viewer">
-    <button class="close-viewer" id="close-viewer" type="button" aria-label="Close viewer">&times;</button>
-    <div class="viewer-content" id="viewer-content"></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Tampilan media" aria-hidden="true">
+  <button class="close-viewer" id="close-viewer" type="button" aria-label="Tutup">&times;</button>
+  <div class="viewer-content" id="viewer-content"></div>
+  <div class="viewer-caption" id="viewer-caption"></div>
 </div>
 <script src="assets/js/script.js"></script>
-<script src="hide-foto-labels.js"></script>
 </body>
 </html>
