@@ -1,11 +1,13 @@
 /* PKS JITU — automatic media archive */
 const CONFIG = {
+  GITHUB_OWNER: 'pksjitu',
+  GITHUB_REPO: 'PKS-YP17',
   GITHUB_BRANCH: 'main',
   LOGO_PKS_URL: 'https://files.catbox.moe/dagf7f.png',
   LOGO_JITU_URL: 'https://files.catbox.moe/4kpdq9.png',
   PHOTOS_FOLDER: 'media/photos',
   VIDEOS_FOLDER: 'media/videos',
-  REFRESH_INTERVAL: 60000
+  REFRESH_INTERVAL: 300000
 };
 
 const gallery = document.getElementById('gallery');
@@ -34,17 +36,8 @@ function extensionOf(value) {
 function naturalCompare(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
 }
-function githubRepository() {
-  const host = location.hostname.toLowerCase();
-  const parts = location.pathname.split('/').filter(Boolean);
-  if (!host.endsWith('.github.io')) return null;
-  const owner = host.slice(0, -'.github.io'.length);
-  return { owner, repo: parts[0] || owner + '.github.io' };
-}
 function rawFileUrl(path, sha) {
-  const repo = githubRepository();
-  if (!repo) throw new Error('Repository GitHub Pages tidak dapat dideteksi.');
-  const base = 'https://raw.githubusercontent.com/' + encodeURIComponent(repo.owner) + '/' + encodeURIComponent(repo.repo) + '/' + encodeURIComponent(CONFIG.GITHUB_BRANCH) + '/' + encodePath(path);
+  const base = 'https://raw.githubusercontent.com/' + encodeURIComponent(CONFIG.GITHUB_OWNER) + '/' + encodeURIComponent(CONFIG.GITHUB_REPO) + '/' + encodeURIComponent(CONFIG.GITHUB_BRANCH) + '/' + encodePath(path);
   return sha ? base + '?v=' + encodeURIComponent(sha) : base;
 }
 function collectMedia(tree) {
@@ -69,17 +62,8 @@ function collectMedia(tree) {
   }
   return found.sort((a, b) => naturalCompare(a.path, b.path));
 }
-async function loadVercelMedia() {
-  const response = await fetch('/api/media', { cache: 'no-store' });
-  if (!response.ok) throw new Error('Media API tidak tersedia (' + response.status + ').');
-  const data = await response.json();
-  if (!Array.isArray(data.media)) throw new Error('Format data media tidak valid.');
-  return data;
-}
 async function loadGithubMedia() {
-  const repo = githubRepository();
-  if (!repo) throw new Error('Tidak dapat membaca arsip. Pastikan website memakai Vercel API atau GitHub Pages.');
-  const endpoint = 'https://api.github.com/repos/' + encodeURIComponent(repo.owner) + '/' + encodeURIComponent(repo.repo) + '/git/trees/' + encodeURIComponent(CONFIG.GITHUB_BRANCH) + '?recursive=1';
+  const endpoint = 'https://api.github.com/repos/' + encodeURIComponent(CONFIG.GITHUB_OWNER) + '/' + encodeURIComponent(CONFIG.GITHUB_REPO) + '/git/trees/' + encodeURIComponent(CONFIG.GITHUB_BRANCH) + '?recursive=1';
   const response = await fetch(endpoint, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
   if (!response.ok) throw new Error('GitHub API gagal (' + response.status + ').');
   const data = await response.json();
@@ -93,7 +77,7 @@ function setLogo(id, externalUrl, localFilename, source) {
   const candidates = [];
   if (externalUrl) candidates.push(externalUrl);
   if (source === 'vercel') candidates.push('/' + encodePath(localPath));
-  else if (githubRepository()) candidates.push(rawFileUrl(localPath));
+  else candidates.push(rawFileUrl(localPath));
   let index = 0;
   image.hidden = true;
   image.onerror = () => {
@@ -113,10 +97,8 @@ async function loadMedia() {
   isLoading = true;
   statusLabel.textContent = 'MEMPERBARUI...';
   try {
-    let data;
-    let source = 'vercel';
-    try { data = await loadVercelMedia(); }
-    catch (vercelError) { source = 'github'; data = await loadGithubMedia(); }
+    const data = await loadGithubMedia();
+    const source = 'github';
     const version = data.version || JSON.stringify(data.media.map(item => [item.path, item.sha]));
     if (version !== lastVersion || !hasLoaded) {
       media = data.media.map(item => ({
