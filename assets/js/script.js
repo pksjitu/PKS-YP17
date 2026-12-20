@@ -201,7 +201,7 @@ function render() {
     number.className = 'media-index'; number.textContent = String(index + 1).padStart(2, '0');
     top.append(kind, number);
     const title = document.createElement('div');
-    title.className = 'media-title'; title.textContent = item.title;
+    title.className = 'media-title'; title.textContent = item.title;\n    if (/^foto\\s*\\d+$/i.test(item.title.trim())) title.hidden = true;
     overlay.append(top, title);
     visual.appendChild(overlay);
     card.appendChild(visual);
@@ -221,7 +221,7 @@ function openViewer(item) {
   if (item.type === 'video') { element.controls = true; element.autoplay = true; element.playsInline = true; }
   else element.alt = item.title;
   viewerContent.appendChild(element);
-  viewerCaption.textContent = item.title;
+  viewerCaption.textContent = /^foto\\s*\\d+$/i.test(item.title.trim()) ? '' : item.title;
   viewer.classList.add('open');
   viewer.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
