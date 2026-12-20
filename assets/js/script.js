@@ -64,7 +64,7 @@ function collectMedia(tree) {
     if (isVideo && !VIDEO_EXTENSIONS.has(extension)) continue;
     const filename = path.split('/').pop();
     found.push({
-      id: path, path, title: filename.replace(/\.[^.]+$/, ''),
+      id: path, path, title: /^foto\s*\d+$/i.test(filename.replace(/\.[^.]+$/, '')) ? '' : filename.replace(/\.[^.]+$/, ''),
       type: isPhoto ? 'photo' : 'video', extension,
       url: rawFileUrl(path, file.sha), sha: file.sha || ''
     });
@@ -123,7 +123,7 @@ async function loadMedia() {
     if (version !== lastVersion || !hasLoaded) {
       media = data.media.map(item => ({
         ...item,
-        title: item.title || (item.path || '').split('/').pop().replace(/\.[^.]+$/, ''),
+        title: item.title ?? '',
         type: item.type === 'video' ? 'video' : 'photo'
       })).sort((a, b) => naturalCompare(a.path, b.path));
       lastVersion = version;
@@ -175,7 +175,7 @@ function render() {
     card.className = 'media-card';
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', 'Buka ' + item.title);
+    card.setAttribute('aria-label', item.title ? 'Buka ' + item.title : 'Buka media');
     const visual = document.createElement('div');
     visual.className = 'media-visual';
     const preview = document.createElement(item.type === 'video' ? 'video' : 'img');
@@ -183,7 +183,7 @@ function render() {
     if (item.type === 'video') {
       preview.muted = true; preview.preload = 'metadata'; preview.playsInline = true;
     } else {
-      preview.alt = item.title; preview.loading = 'lazy'; preview.decoding = 'async';
+      preview.alt = item.title || 'Foto arsip'; preview.loading = 'lazy'; preview.decoding = 'async';
     }
     preview.onerror = () => { card.classList.add('media-unavailable'); };
     visual.appendChild(preview);
@@ -200,10 +200,13 @@ function render() {
     const number = document.createElement('span');
     number.className = 'media-index'; number.textContent = String(index + 1).padStart(2, '0');
     top.append(kind, number);
-    const title = document.createElement('div');
-    title.className = 'media-title'; title.textContent = item.title;
     overlay.append(top);
-    if (!/^foto\s*\d+$/i.test(item.title.trim())) overlay.append(title);
+    if (item.title) {
+      const title = document.createElement('div');
+      title.className = 'media-title';
+      title.textContent = item.title;
+      overlay.append(title);
+    }
     visual.appendChild(overlay);
     card.appendChild(visual);
     const open = () => openViewer(item);
@@ -220,9 +223,9 @@ function openViewer(item) {
   const element = document.createElement(item.type === 'video' ? 'video' : 'img');
   element.src = item.url;
   if (item.type === 'video') { element.controls = true; element.autoplay = true; element.playsInline = true; }
-  else element.alt = item.title;
+  else element.alt = item.title || 'Foto arsip';
   viewerContent.appendChild(element);
-  viewerCaption.textContent = /^foto\s*\d+$/i.test(item.title.trim()) ? '' : item.title;
+  viewerCaption.textContent = item.title || '';
   viewer.classList.add('open');
   viewer.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
