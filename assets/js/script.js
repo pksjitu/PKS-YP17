@@ -201,7 +201,8 @@ function render() {
     number.className = 'media-index'; number.textContent = String(index + 1).padStart(2, '0');
     top.append(kind, number);
     const title = document.createElement('div');
-    title.className = 'media-title'; title.textContent = item.title;\n    if (/^foto\s*\d+$/i.test(item.title.trim())) title.remove();
+    title.className = 'media-title'; title.textContent = item.title;
+    if (/^foto\s*\d+$/i.test(item.title.trim())) title.remove();
     overlay.append(top, title);
     visual.appendChild(overlay);
     card.appendChild(visual);
