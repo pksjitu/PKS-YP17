@@ -14,13 +14,11 @@ const viewerContent = document.getElementById('viewer-content');
 const viewerCaption = document.getElementById('viewer-caption');
 const statusLabel = document.getElementById('update-status');
 const resultCount = document.getElementById('result-count');
-const searchInput = document.getElementById('media-search');
 const PHOTO_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif']);
 const VIDEO_EXTENSIONS = new Set(['mp4', 'webm', 'mov', 'ogv']);
 const EXCLUDED_LOGOS = new Set(['pks.jpg', 'jitu.jpg']);
 let media = [];
 let activeFilter = 'all';
-let searchTerm = '';
 let hasLoaded = false;
 let isLoading = false;
 let lastVersion = '';
@@ -154,8 +152,7 @@ function updateStats() {
 function getFilteredMedia() {
   return media.filter(item => {
     const matchesType = activeFilter === 'all' || item.type === activeFilter;
-    const matchesSearch = !searchTerm || item.title.toLocaleLowerCase('id').includes(searchTerm);
-    return matchesType && matchesSearch;
+    return matchesType;
   });
 }
 function render() {
@@ -165,7 +162,7 @@ function render() {
   if (!filtered.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent = searchTerm ? 'Tidak ada media yang cocok dengan pencarian.' : 'Belum ada media di kategori ini.';
+    empty.textContent = 'Belum ada media di kategori ini.';
     gallery.appendChild(empty);
     return;
   }
@@ -248,10 +245,6 @@ document.querySelectorAll('.filter-btn').forEach(button => {
     });
     render();
   });
-});
-searchInput.addEventListener('input', event => {
-  searchTerm = event.target.value.trim().toLocaleLowerCase('id');
-  render();
 });
 document.getElementById('close-viewer').addEventListener('click', closeViewer);
 viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
