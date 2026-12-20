@@ -55,7 +55,7 @@ function collectMedia(tree) {
     if (isVideo && !VIDEO_EXTENSIONS.has(extension)) continue;
     const filename = path.split('/').pop();
     found.push({
-      id: path, path, title: /^foto\s*\d+$/i.test(filename.replace(/\.[^.]+$/, '')) ? '' : filename.replace(/\.[^.]+$/, ''),
+      id: path, path, title: /^(?:foto|video|vidio)\s*\d+$/i.test(filename.replace(/\.[^.]+$/, '')) ? '' : filename.replace(/\.[^.]+$/, ''),
       type: isPhoto ? 'photo' : 'video', extension,
       url: rawFileUrl(path, file.sha), sha: file.sha || ''
     });
