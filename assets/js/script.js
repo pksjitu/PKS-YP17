@@ -170,7 +170,7 @@ function render() {
     return;
   }
   const fragment = document.createDocumentFragment();
-  filtered.forEach((item, index) => {
+  filtered.forEach((item) => {
     const card = document.createElement('article');
     card.className = 'media-card';
     card.tabIndex = 0;
