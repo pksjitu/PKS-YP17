@@ -1,3 +1,168 @@
 {
-  "files": []
+  "files": [
+    {
+      "path": "media/photos/foto10.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto11.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto12.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto13.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto14.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto15.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto16.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto17.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto18.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto19.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto20.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto21.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto22.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto23.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto24.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto25.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto26.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto27.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto28.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto29.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto30.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto31.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto32.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto33.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto34.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto35.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto36.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto37.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto38.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto39.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto40.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto41.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto42.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto43.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto44.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto5.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto6.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto7.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto8.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/photos/foto9.jpg",
+      "type": "photo"
+    },
+    {
+      "path": "media/videos/video1.mp4",
+      "type": "video"
+    }
+  ]
 }
