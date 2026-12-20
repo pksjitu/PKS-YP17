@@ -64,7 +64,7 @@ main { width: min(1440px, 100%); margin: 0 auto; padding: 0 clamp(20px, 6vw, 92p
   transition: .2s ease;
 }
 .filter-btn:hover { color: var(--ink); border-color: var(--line); }
-.filter-btn.active { color: var(--white); background: var(--ink); border-color: var(--ink); }
+.filter-btn.active { color: #ffffff; background: #555b57; border-color: #737a75; }
 .collection-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0 10px; color: var(--muted); font-size: 10px; }
 .collection-meta strong { color: var(--ink); font-weight: 700; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
