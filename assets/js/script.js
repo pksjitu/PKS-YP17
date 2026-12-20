@@ -160,7 +160,7 @@ function render() {
     const preview = document.createElement(item.type === 'video' ? 'video' : 'img');
     preview.src = item.url;
     if (item.type === 'video') {
-      preview.muted = true; preview.preload = 'metadata'; preview.playsInline = true;
+      preview.muted = true; preview.autoplay = true; preview.loop = true; preview.preload = 'auto'; preview.playsInline = true; preview.setAttribute('autoplay', ''); preview.setAttribute('loop', ''); preview.setAttribute('muted', '');
     } else {
       preview.alt = item.title || 'Foto arsip'; preview.loading = 'lazy'; preview.decoding = 'async';
     }
