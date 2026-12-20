@@ -116,11 +116,11 @@ async function loadGithubMedia() {
     if (!isPhoto && !isVideo) continue;
 
     const filename = path.split('/').pop();
-    const title = filename.replace(/\\.[^.]+$/, '');
+    const title = filename.replace(/\.[^.]+$/, '');
     found.push({
       id: path,
       path,
-      title: /^(?:foto|video|vidio)\\s*\\d+$/i.test(title) ? '' : title,
+      title: /^(?:foto|video|vidio)\s*\d+$/i.test(title) ? '' : title,
       type: isVideo ? 'video' : 'photo',
       extension,
       url: rawFileUrl(path),
