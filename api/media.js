@@ -34,7 +34,7 @@ async function walk(directory, baseDirectory, type, extensions, output) {
     output.push({
       id: relativePath,
       path: relativePath,
-      title: path.basename(entry.name, extension),
+      title: /^foto\s*\d+$/i.test(path.basename(entry.name, extension)) ? '' : path.basename(entry.name, extension),
       type,
       extension: extension.slice(1),
       url: `/${relativePath.split('/').map(encodeURIComponent).join('/')}`,
