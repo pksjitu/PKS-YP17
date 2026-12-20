@@ -87,7 +87,6 @@ main { width: min(1440px, 100%); margin: 0 auto; padding: 0 clamp(20px, 6vw, 92p
 .media-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 17px; color: white; background: linear-gradient(180deg, transparent 42%, rgba(12,13,11,.76)); opacity: .94; }
 .media-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .media-kind { font-size: 8px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-.media-index { font: 500 10px 'Space Grotesk', sans-serif; opacity: .8; }
 .media-title { font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .media-play { position: absolute; top: 13px; right: 13px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; color: white; background: rgba(15,15,14,.45); font-size: 11px; pointer-events: none; }
 .empty-state { grid-column: 1 / -1; padding: 75px 20px; border: 1px dashed var(--line); color: var(--muted); text-align: center; font-size: 12px; }
