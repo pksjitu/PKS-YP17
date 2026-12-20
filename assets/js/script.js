@@ -63,6 +63,37 @@ function collectMedia(tree) {
   return found.sort((a, b) => naturalCompare(a.path, b.path));
 }
 async function loadGithubMedia() {
+  // Utamakan API hosting (Vercel) karena API membaca folder media langsung.
+  // Jika API tidak tersedia atau hasilnya kosong, gunakan indeks statis GitHub.
+  try {
+    const apiResponse = await fetch('/api/media?v=' + Date.now(), { cache: 'no-store' });
+    if (apiResponse.ok) {
+      const apiData = await apiResponse.json();
+      if (apiData && Array.isArray(apiData.media) && apiData.media.length > 0) {
+        const apiMedia = apiData.media.filter(item => {
+          const path = typeof item.path === 'string' ? item.path : '';
+          const extension = extensionOf(path);
+          const isPhoto = path.startsWith(CONFIG.PHOTOS_FOLDER + '/');
+          const isVideo = path.startsWith(CONFIG.VIDEOS_FOLDER + '/');
+          if (isPhoto) return PHOTO_EXTENSIONS.has(extension) && !EXCLUDED_LOGOS.has(path.split('/').pop().toLowerCase());
+          if (isVideo) return VIDEO_EXTENSIONS.has(extension);
+          return false;
+        }).map(item => ({
+          ...item,
+          title: item.title || '',
+          type: item.type === 'video' ? 'video' : 'photo',
+          url: item.url || rawFileUrl(item.path)
+        }));
+        if (apiMedia.length > 0) {
+          apiMedia.sort((a, b) => naturalCompare(a.path, b.path));
+          return { media: apiMedia, version: apiData.version || JSON.stringify(apiMedia.map(item => [item.path, item.sha])) };
+        }
+      }
+    }
+  } catch (error) {
+    console.warn('API media tidak tersedia, memakai indeks GitHub:', error);
+  }
+
   const endpoint = 'https://raw.githubusercontent.com/' +
     encodeURIComponent(CONFIG.GITHUB_OWNER) + '/' +
     encodeURIComponent(CONFIG.GITHUB_REPO) + '/' +
