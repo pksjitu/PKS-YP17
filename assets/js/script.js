@@ -202,8 +202,8 @@ function render() {
     top.append(kind, number);
     const title = document.createElement('div');
     title.className = 'media-title'; title.textContent = item.title;
-    if (/^foto\s*\d+$/i.test(item.title.trim())) title.remove();
-    overlay.append(top, title);
+    overlay.append(top);
+    if (!/^foto\s*\d+$/i.test(item.title.trim())) overlay.append(title);
     visual.appendChild(overlay);
     card.appendChild(visual);
     const open = () => openViewer(item);
