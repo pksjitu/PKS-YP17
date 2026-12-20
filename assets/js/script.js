@@ -197,9 +197,7 @@ function render() {
     top.className = 'media-topline';
     const kind = document.createElement('span');
     kind.className = 'media-kind'; kind.textContent = item.type === 'video' ? 'VIDEO' : 'PHOTOGRAPH';
-    const number = document.createElement('span');
-    number.className = 'media-index'; number.textContent = String(index + 1).padStart(2, '0');
-    top.append(kind, number);
+    top.append(kind);
     overlay.append(top);
     if (item.title) {
       const title = document.createElement('div');
