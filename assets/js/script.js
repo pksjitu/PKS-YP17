@@ -63,12 +63,42 @@ function collectMedia(tree) {
   return found.sort((a, b) => naturalCompare(a.path, b.path));
 }
 async function loadGithubMedia() {
-  const endpoint = 'https://api.github.com/repos/' + encodeURIComponent(CONFIG.GITHUB_OWNER) + '/' + encodeURIComponent(CONFIG.GITHUB_REPO) + '/git/trees/' + encodeURIComponent(CONFIG.GITHUB_BRANCH) + '?recursive=1';
-  const response = await fetch(endpoint, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
-  if (!response.ok) throw new Error('GitHub API gagal (' + response.status + ').');
+  const endpoint = 'https://raw.githubusercontent.com/' +
+    encodeURIComponent(CONFIG.GITHUB_OWNER) + '/' +
+    encodeURIComponent(CONFIG.GITHUB_REPO) + '/' +
+    encodeURIComponent(CONFIG.GITHUB_BRANCH) +
+    '/media-index.json?v=' + Date.now();
+  const response = await fetch(endpoint, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Indeks media gagal dimuat (' + response.status + ').');
   const data = await response.json();
-  if (!Array.isArray(data.tree)) throw new Error('Daftar file GitHub tidak valid.');
-  return { media: collectMedia(data.tree), version: data.sha || '' };
+  if (!data || !Array.isArray(data.files)) throw new Error('Format indeks media tidak valid.');
+
+  const found = [];
+  for (const entry of data.files) {
+    const path = typeof entry.path === 'string' ? entry.path : '';
+    if (!path) continue;
+    const extension = extensionOf(path);
+    const isPhoto = path.startsWith(CONFIG.PHOTOS_FOLDER + '/');
+    const isVideo = path.startsWith(CONFIG.VIDEOS_FOLDER + '/');
+    if (isPhoto && (!PHOTO_EXTENSIONS.has(extension) || EXCLUDED_LOGOS.has(path.split('/').pop().toLowerCase()))) continue;
+    if (isVideo && !VIDEO_EXTENSIONS.has(extension)) continue;
+    if (!isPhoto && !isVideo) continue;
+
+    const filename = path.split('/').pop();
+    const title = filename.replace(/\\.[^.]+$/, '');
+    found.push({
+      id: path,
+      path,
+      title: /^(?:foto|video|vidio)\\s*\\d+$/i.test(title) ? '' : title,
+      type: isVideo ? 'video' : 'photo',
+      extension,
+      url: rawFileUrl(path),
+      sha: ''
+    });
+  }
+
+  found.sort((a, b) => naturalCompare(a.path, b.path));
+  return { media: found, version: JSON.stringify(data.files) };
 }
 function setLogo(id, externalUrl, localFilename, source) {
   const image = document.getElementById(id);
