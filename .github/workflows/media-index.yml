@@ -1,0 +1,69 @@
+name: Build media index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'media/photos/**'
+      - 'media/videos/**'
+      - '.github/workflows/media-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Generate media index
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          photos = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'}
+          videos = {'.mp4', '.webm', '.mov', '.ogv'}
+          excluded = {'pks.jpg', 'jitu.jpg'}
+          files = []
+
+          for folder, extensions, kind in [
+              ('media/photos', photos, 'photo'),
+              ('media/videos', videos, 'video')
+          ]:
+              root = Path(folder)
+              if not root.exists():
+                  continue
+              for path in root.rglob('*'):
+                  if not path.is_file() or path.suffix.lower() not in extensions:
+                      continue
+                  if kind == 'photo' and path.name.lower() in excluded:
+                      continue
+                  files.append({
+                      'path': path.as_posix(),
+                      'type': kind
+                  })
+
+          files.sort(key=lambda item: item['path'].lower())
+          Path('media-index.json').write_text(
+              json.dumps({'files': files}, ensure_ascii=False, indent=2) + '\n',
+              encoding='utf-8'
+          )
+          print(f'Indexed {len(files)} media files')
+          PY
+      - name: Commit updated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media-index.json
+          if git diff --cached --quiet; then
+            echo "Media index is already up to date."
+          else
+            git commit -m "chore: update media index"
+            git push
+          fi
