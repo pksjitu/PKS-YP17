@@ -310,3 +310,46 @@ body {
     -webkit-backdrop-filter: none;
   }
 }
+
+
+/* Scroll performance: reduce expensive paints and off-screen rendering */
+html { scroll-behavior: auto; }
+body { background-attachment: scroll; }
+.site-header {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-side, .toolbar, .media-kind, .media-play, .empty-state, .viewer, .close-viewer {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.media-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+  contain: layout paint style;
+  box-shadow: 0 5px 18px rgba(0,0,0,.14);
+}
+.media-card, .media-card img, .media-card video {
+  transition: none;
+}
+.media-card:hover {
+  transform: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,.14);
+}
+.media-card img, .media-card video { filter: none; }
+@media (hover: hover) and (pointer: fine) {
+  .media-card, .media-card img, .media-card video {
+    transition: transform .18s ease;
+  }
+  .media-card:hover img, .media-card:hover video { transform: scale(1.02); }
+}
+@media (max-width: 850px) {
+  .site-header, .hero-side, .toolbar, .media-card, .site-footer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .media-card { box-shadow: 0 3px 12px rgba(0,0,0,.12); }
+}
+@media (max-width: 560px) {
+  .media-card { content-visibility: visible; }
+}
